@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Canvas Image</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 30px;
+      font-family: Arial;
+    }
+
+    canvas {
+      border: 2px solid #333;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="myCanvas" width="400" height="400"></canvas>
+  <button onclick="drawRandom()">Reset / Random Image</button>
+
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function randomColor() {
+      return `rgb(${Math.random()*255}, ${Math.random()*255}, ${Math.random()*255})`;
+    }
+
+    function drawRandom() {
+      // clear canvas
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // background
+      ctx.fillStyle = randomColor();
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // draw random shapes
+      for (let i = 0; i < 20; i++) {
+        ctx.fillStyle = randomColor();
+
+        let x = Math.random() * canvas.width;
+        let y = Math.random() * canvas.height;
+        let w = Math.random() * 100;
+        let h = Math.random() * 100;
+
+        // random shape type
+        if (Math.random() > 0.5) {
+          ctx.fillRect(x, y, w, h);
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, Math.random() * 50, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // initial draw
+    drawRandom();
+  </script>
+
+</body>
+</html>
